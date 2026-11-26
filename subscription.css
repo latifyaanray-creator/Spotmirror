@@ -1,0 +1,94 @@
+/* SpotMirror Subscriptions. Namespaced under #sm-subs; map these vars to your existing tokens. */
+#sm-subs{
+  --sm-bg:var(--bg,#050507); --sm-card:var(--surface,#14141a); --sm-card2:var(--surface-2,#1d1d26);
+  --sm-text:var(--text,#fff); --sm-muted:var(--text-muted,#a3a3b3); --sm-line:var(--border,#2a2a35);
+  --sm-accent:var(--accent-color,#1ed760); --sm-accent-ink:#000; --sm-danger:#ff5c6c; --sm-warn:#ffc247;
+  font-family:inherit;color:var(--sm-text);background:var(--sm-bg);padding:clamp(16px,4vw,40px);min-height:100%;
+  box-sizing:border-box;overflow-y:auto}
+#sm-subs[hidden]{display:none}
+#sm-subs *{box-sizing:border-box}
+#sm-subs h1{font-size:clamp(1.6rem,4vw,2.4rem);margin:0 0 6px}
+#sm-subs .sub{color:var(--sm-muted);margin:0 0 24px}
+#sm-subs button{font:inherit;cursor:pointer}
+.sm-seg{display:inline-flex;background:var(--sm-card);border:1px solid var(--sm-line);border-radius:999px;padding:4px;margin-bottom:28px}
+.sm-seg button{background:none;border:0;color:var(--sm-muted);padding:8px 20px;border-radius:999px}
+.sm-seg button[aria-pressed=true]{background:var(--sm-accent);color:var(--sm-accent-ink);font-weight:700}
+.sm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.sm-plan{position:relative;background:var(--sm-card);border:1px solid var(--sm-line);border-radius:16px;padding:24px 20px;
+  display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
+.sm-plan:hover{transform:translateY(-6px);border-color:var(--sm-accent);box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.sm-plan.rec{border:2px solid var(--sm-accent)}
+.sm-badge{position:absolute;top:-12px;left:20px;background:var(--sm-accent);color:var(--sm-accent-ink);font-size:.72rem;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.04em}
+.sm-plan h3{margin:0 0 8px}
+.sm-price{font-size:1.9rem;font-weight:800}.sm-price small{font-size:.85rem;color:var(--sm-muted);font-weight:400}
+.sm-save{color:var(--sm-accent);font-size:.85rem;min-height:1.2em;margin:2px 0 12px}
+.sm-plan ul{list-style:none;padding:0;margin:0 0 20px;flex:1;color:var(--sm-muted);font-size:.92rem}
+.sm-plan li{padding:5px 0 5px 24px;position:relative}
+.sm-plan li::before{content:"✓";position:absolute;left:0;color:var(--sm-accent);font-weight:700}
+.sm-terms{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.sm-terms button{flex:1;background:var(--sm-card2);color:var(--sm-text);border:1px solid var(--sm-line);border-radius:10px;padding:7px 6px;font-size:.8rem}
+.sm-terms button[aria-pressed=true]{border-color:var(--sm-accent);color:var(--sm-accent)}
+.sm-btn{background:var(--sm-accent);color:var(--sm-accent-ink);border:0;border-radius:999px;padding:13px 22px;font-weight:800;width:100%;transition:transform .15s,filter .15s}
+.sm-btn:hover:not(:disabled){transform:scale(1.03);filter:brightness(1.08)}
+.sm-btn:disabled{opacity:.55;cursor:not-allowed}
+.sm-btn.ghost{background:transparent;color:var(--sm-text);border:1px solid var(--sm-line)}
+.sm-note{color:var(--sm-muted);font-size:.8rem;margin-top:18px}
+/* checkout */
+.sm-checkout{display:grid;grid-template-columns:1fr 1.3fr;gap:20px;max-width:960px}
+.sm-box{background:var(--sm-card);border:1px solid var(--sm-line);border-radius:16px;padding:22px}
+.sm-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--sm-line);font-size:.93rem}
+.sm-row:last-child{border:0}.sm-row span:first-child{color:var(--sm-muted)}
+.sm-total{font-size:1.25rem;font-weight:800}
+.sm-methods{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.sm-methods button{background:var(--sm-card2);border:2px solid var(--sm-line);border-radius:12px;padding:14px 8px;color:var(--sm-text);display:flex;flex-direction:column;align-items:center;gap:6px;transition:border-color .2s,transform .2s}
+.sm-methods button:hover{transform:translateY(-2px)}
+.sm-methods button[aria-pressed=true]{border-color:var(--sm-accent)}
+.sm-logo-mpesa{font-weight:900;font-size:1.15rem;color:#fff;background:#4cb748;padding:2px 10px;border-radius:6px;letter-spacing:.03em}
+.sm-logo-visa{font-weight:900;font-style:italic;font-size:1.3rem;color:#fff;background:#1a1f71;padding:2px 12px;border-radius:6px}
+#sm-subs label{display:block;font-size:.82rem;color:var(--sm-muted);margin:12px 0 5px}
+#sm-subs input,.sm-hosted{width:100%;background:var(--sm-card2);color:var(--sm-text);border:1px solid var(--sm-line);border-radius:10px;padding:12px;font:inherit}
+#sm-subs input:focus{outline:2px solid var(--sm-accent);border-color:transparent}
+.sm-hosted{min-height:46px}
+.sm-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sm-status{margin-top:16px;border-radius:12px;padding:14px;font-size:.92rem;display:flex;gap:10px;align-items:flex-start}
+.sm-status.processing,.sm-status.pending{background:rgba(255,194,71,.1);color:var(--sm-warn)}
+.sm-status.failed{background:rgba(255,92,108,.1);color:var(--sm-danger)}
+.sm-spin{width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:smspin .8s linear infinite;flex:none;margin-top:2px}
+@keyframes smspin{to{transform:rotate(360deg)}}
+.sm-link{background:none;border:0;color:var(--sm-muted);text-decoration:underline;padding:0;margin-bottom:14px}
+/* receipt */
+.sm-receipt{max-width:480px;margin:0 auto;text-align:center}
+.sm-receipt .brand{font-weight:900;font-size:1.4rem;color:var(--sm-accent);margin-bottom:10px}
+.sm-tick{width:64px;height:64px;border-radius:50%;background:var(--sm-accent);color:var(--sm-accent-ink);font-size:2rem;display:grid;place-items:center;margin:0 auto 12px}
+.sm-receipt .sm-box{text-align:left;margin:18px 0}
+@media(max-width:720px){.sm-checkout{grid-template-columns:1fr}.sm-cols{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){#sm-subs *{transition:none!important;animation:none!important}}
+
+/* ---- Fluid / any-screen adjustments ---- */
+#sm-subs{width:100%;max-width:100vw;overflow-x:hidden;-webkit-text-size-adjust:100%}
+#sm-subs>*{max-width:1200px;margin-left:auto;margin-right:auto}
+.sm-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:clamp(12px,2vw,20px)}
+.sm-plan{padding:clamp(16px,3vw,26px) clamp(14px,2.5vw,22px)}
+.sm-price{font-size:clamp(1.5rem,5vw,2rem)}
+.sm-box{padding:clamp(14px,3vw,24px)}
+#sm-subs h1,#sm-subs h3,.sm-row span{overflow-wrap:anywhere}
+.sm-row span:last-child{text-align:right}
+#sm-subs input{font-size:16px;min-height:46px}           /* stops iOS zoom-on-focus */
+#sm-subs button{min-height:44px;touch-action:manipulation} /* comfortable tap targets */
+.sm-checkout{max-width:1000px;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+@media(max-width:900px){.sm-checkout{grid-template-columns:1fr}.sm-seg{display:flex;width:100%}.sm-seg button{flex:1}}
+@media(max-width:480px){
+  #sm-subs{padding:14px 12px}
+  .sm-methods{gap:8px}.sm-methods button{padding:12px 4px;font-size:.85rem}
+  .sm-cols{gap:8px}.sm-terms button{font-size:.75rem}
+  .sm-receipt .sm-row{flex-direction:column;gap:2px}.sm-row span:last-child{text-align:left}
+}
+@media(max-width:340px){.sm-cols{grid-template-columns:1fr}.sm-methods{grid-template-columns:1fr}}
+@media(min-width:1400px){#sm-subs{padding:48px 64px}.sm-grid{gap:24px}}
+@media(max-height:500px) and (orientation:landscape){#sm-subs{padding-top:12px}#sm-subs h1{font-size:1.3rem}}
+
+/* ---- Overlay inside the Spotmirror app ---- */
+#sm-subs{position:fixed;inset:0;z-index:90;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding-top:calc(clamp(16px,4vw,40px) + env(safe-area-inset-top,0px));padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+#sm-subs>.sm-x{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;width:44px;height:44px;max-width:none;margin:0;
+  border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:1rem;z-index:2;backdrop-filter:blur(12px)}

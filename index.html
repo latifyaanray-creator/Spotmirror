@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#050507">
+    <title>Spotmirror</title>
+
+    <!-- Tailwind CSS (Play CDN) + project config -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind.config.js"></script>
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Inter / Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- App styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/subscription.css">
+</head>
+<body class="relative bg-[#050507] select-none">
+
+    <!-- =================================================================== -->
+    <!-- UNIFIED PROTOTYPE MASTER SWITCHER BAR (WEB DESKTOP VS MOBILE iOS)   -->
+    <!-- =================================================================== -->
+    <div id="external-toolbar" class="px-3 sm:px-4 pt-3 pb-2 flex flex-wrap items-center justify-between gap-2">
+        <!-- Brand & Prototype Status -->
+        <div class="flex items-center space-x-2.5 bg-zinc-900/95 border border-white/15 backdrop-blur-2xl px-2 sm:px-3.5 py-2 rounded-2xl shadow-2xl">
+            <div class="w-7 h-7 rounded-full flex items-center justify-center shadow" style="background: var(--accent-color)">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 fill-black">
+                    <path d="M4.2 8.2C9.2 11.2 14.8 11.2 19.8 8.2C20.4 7.8 21.1 8.1 21.4 8.7C21.7 9.3 21.5 10.1 20.9 10.4C15.2 13.8 8.8 13.8 3.1 10.4C2.5 10.1 2.3 9.3 2.6 8.7C2.9 8.1 3.6 7.8 4.2 8.2Z"/>
+                    <path d="M5.8 12.6C9.9 14.9 14.1 14.9 18.2 12.6C18.7 12.3 19.4 12.5 19.7 13.0C20.0 13.5 19.8 14.2 19.3 14.5C14.6 17.1 9.4 17.1 4.7 14.5C4.2 14.2 4.0 13.5 4.3 13.0C4.6 12.5 5.3 12.3 5.8 12.6Z"/>
+                    <path d="M7.5 16.8C10.5 18.4 13.5 18.4 16.5 16.8C16.9 16.6 17.5 16.7 17.8 17.2C18.0 17.6 17.9 18.2 17.4 18.5C13.9 20.4 10.1 20.4 6.6 18.5C6.1 18.2 6.0 17.6 6.2 17.2C6.5 16.7 7.1 16.6 7.5 16.8Z"/>
+                </svg>
+            </div>
+            <div class="hidden sm:block">
+                <div class="flex items-center space-x-1.5">
+                    <span class="text-xs font-black tracking-tight text-white">Spotmirror Prototype</span>
+                    <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded text-black" style="background: var(--accent-color)">Frontend v3.5</span>
+                </div>
+                <p class="text-[10px] text-zinc-400 hidden lg:block">Collaborative Prototype • Web + iOS + Android</p>
+            </div>
+        </div>
+
+        <!-- Center Platform Switcher Segmented Control (Web | iOS | Android) -->
+        <div class="bg-zinc-900/95 border border-white/15 backdrop-blur-2xl p-1 rounded-2xl shadow-2xl flex items-center space-x-1">
+            <button onclick="switchPlatformMode('web')" id="plat-btn-web" class="px-3 py-1.5 rounded-xl text-xs font-black transition flex items-center space-x-1.5 text-zinc-400 hover:text-white">
+                <i class="fa-solid fa-desktop text-[11px]"></i>
+                <span class="hidden sm:inline">Web Desktop</span>
+            </button>
+            <button onclick="switchPlatformMode('mobile')" id="plat-btn-mobile" class="px-3 py-1.5 rounded-xl text-xs font-black transition flex items-center space-x-1.5 text-black shadow" style="background: var(--accent-color)">
+                <i class="fa-brands fa-apple text-xs"></i>
+                <span class="hidden sm:inline">iOS + Island</span>
+            </button>
+            <button onclick="switchPlatformMode('android')" id="plat-btn-android" class="px-3 py-1.5 rounded-xl text-xs font-black transition flex items-center space-x-1.5 text-zinc-400 hover:text-white">
+                <i class="fa-brands fa-android text-xs"></i>
+                <span class="hidden sm:inline">Android 15</span>
+            </button>
+        </div>
+
+        <!-- Right Prototype Sandbox Tools (Create Playlist, Co-Edit & Feedback Board, Ping Island, Bezel Toggle) -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <button onclick="toggleFeedbackDrawer(true)" class="bg-zinc-900/95 hover:bg-zinc-800 border border-white/20 text-white text-xs font-black px-3 sm:px-3.5 py-2 rounded-xl shadow-lg flex items-center space-x-1.5 transition">
+                <i class="fa-solid fa-comment-medical text-xs" style="color: var(--accent-color)"></i>
+                <span class="hidden sm:inline">Views & Co-Edit</span>
+                <span id="feedback-count-badge" class="px-1.5 py-0.5 rounded-full text-[9px] font-black text-black" style="background: var(--accent-color)">4</span>
+            </button>
+            <button onclick="openCreatePlaylistModal()" title="New Playlist" class="bg-zinc-900/95 hover:bg-zinc-800 border border-white/15 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-lg flex items-center space-x-1.5 transition">
+                <i class="fa-solid fa-plus text-xs" style="color: var(--accent-color)"></i>
+                <span class="hidden sm:inline">New Playlist</span>
+            </button>
+            <button onclick="simulateIncomingFriendPing()" title="Simulate Activity" class="bg-zinc-900/95 hover:bg-zinc-800 border border-white/15 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-lg flex items-center space-x-1.5 transition">
+                <i class="fa-solid fa-bell text-xs" style="color: var(--accent-color)"></i>
+                <span class="hidden md:inline">Simulate Activity</span>
+            </button>
+            <button onclick="toggleFrameMode()" id="frame-toggle-btn" class="bg-zinc-900/95 hover:bg-zinc-800 border border-white/15 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-lg flex items-center space-x-1.5 transition">
+                <i class="fa-solid fa-expand text-xs" style="color: var(--accent-color)"></i>
+                <span id="frame-toggle-label" class="hidden md:inline">Full Mobile View</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- COLLABORATIVE VIEWS, FEEDBACK & LIVE AMENDMENT STUDIO DRAWER        -->
+    <!-- =================================================================== -->
+    <div id="feedback-studio-drawer" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md justify-end">
+        <div class="w-full max-w-xl bg-[#0d0d11] border-l border-white/15 h-full flex flex-col justify-between p-4 sm:p-5 shadow-2xl overflow-hidden">
+            <!-- Drawer Header -->
+            <div class="flex items-center justify-between pb-3.5 border-b border-white/10">
+                <div class="flex items-center space-x-2.5">
+                    <div class="w-8 h-8 rounded-xl flex items-center justify-center text-black font-black" style="background: var(--accent-color)">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-sm font-black text-white">Spotmirror Co-Edit & Reviewers' Board</h2>
+                        <p class="text-[11px] text-zinc-400">Express your views, propose frontend amendments, or edit live data</p>
+                    </div>
+                </div>
+                <button onclick="toggleFeedbackDrawer(false)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <!-- Drawer Mode Tabs: 1. Express Views & Vote | 2. Live Catalog Editor | 3. Share / Export JSON -->
+            <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-black/60 border border-white/10 my-3">
+                <button onclick="switchFeedbackTab('views')" id="fbtab-views" class="py-2 rounded-xl text-xs font-black text-black shadow transition" style="background: var(--accent-color)">
+                    💬 Reviewer Views
+                </button>
+                <button onclick="switchFeedbackTab('editor')" id="fbtab-editor" class="py-2 rounded-xl text-xs font-black text-zinc-400 hover:text-white transition">
+                    ✏️ Live Track Editor
+                </button>
+                <button onclick="switchFeedbackTab('export')" id="fbtab-export" class="py-2 rounded-xl text-xs font-black text-zinc-400 hover:text-white transition">
+                    📦 Export / Share File
+                </button>
+            </div>
+
+            <!-- Dynamic Drawer Body -->
+            <div id="feedback-drawer-body" class="flex-1 overflow-y-auto web-scroll pr-1 space-y-4">
+                <!-- Populated dynamically by renderFeedbackDrawer() -->
+            </div>
+
+            <!-- Drawer Footer -->
+            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400">
+                <span>All changes & views auto-save to browser storage</span>
+                <button onclick="exportPrototypeSnapshotFile()" class="px-3 py-1.5 rounded-xl font-black text-black text-xs flex items-center space-x-1.5" style="background: var(--accent-color)">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Download .JSON Snapshot</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- APP STAGE: holds whichever platform is active (fills the space under the toolbar) -->
+    <!-- =================================================================== -->
+    <div id="app-stage">
+
+    <!-- Web-mode notification toast -->
+    <div id="web-toast" class="toast-hidden absolute top-2 left-1/2 -translate-x-1/2 z-[60] w-[min(420px,calc(100%-24px))] bg-[#18181d]/95 backdrop-blur-2xl border border-white/15 rounded-2xl p-3 shadow-2xl flex items-center justify-between gap-3">
+        <div class="flex items-center space-x-2.5 overflow-hidden">
+            <img id="web-toast-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" class="w-9 h-9 rounded-full object-cover border-2 flex-shrink-0" style="border-color: var(--accent-color)" alt="">
+            <div class="overflow-hidden">
+                <p id="web-toast-name" class="text-xs font-extrabold text-white">Kev_254</p>
+                <p id="web-toast-msg" class="text-[11px] text-zinc-300 truncate">Shared a track with you</p>
+            </div>
+        </div>
+        <button onclick="openChatFromIsland()" class="px-3 py-1.5 rounded-full text-[10px] font-black text-black flex-shrink-0" style="background: var(--accent-color)">Open</button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PLATFORM 1: SPOTMIRROR WEB DESKTOP 3-COLUMN ARCHITECTURE            -->
+    <!-- =================================================================== -->
+    <div id="web-desktop-shell" class="hidden w-full h-full flex-col justify-between relative z-20 overflow-hidden">
+        <!-- Custom Web Wallpaper Layer -->
+        <div id="web-wallpaper-layer" class="apple-ambient-mesh absolute inset-0 bg-cover bg-center transition-all duration-700 pointer-events-none -z-10" style="background-image: radial-gradient(circle at 25% 15%, rgba(255, 30, 39, 0.28), transparent 50%), radial-gradient(circle at 80% 85%, rgba(168, 85, 247, 0.14), rgba(0, 0, 0, 0.97) 70%);"></div>
+
+        <!-- 3-Column Spotify Web Workspace -->
+        <div id="web-grid" class="flex-1 grid grid-cols-12 gap-2.5 min-h-0 overflow-hidden">
+
+            <!-- LEFT SIDEBAR (3 Cols): Top Navigation Card + Bottom Library Card -->
+            <aside id="web-left-aside" class="col-span-3 flex flex-col gap-2.5 min-h-0 overflow-hidden">
+                <!-- Top Navigation Card -->
+                <div id="web-nav-card" class="albedo-card rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2.5">
+                            <div class="w-8 h-8 rounded-full flex items-center justify-center shadow-md" style="background: var(--accent-color)">
+                                <svg viewBox="0 0 24 24" class="w-4 h-4 fill-black">
+                                    <path d="M4.2 8.2C9.2 11.2 14.8 11.2 19.8 8.2C20.4 7.8 21.1 8.1 21.4 8.7C21.7 9.3 21.5 10.1 20.9 10.4C15.2 13.8 8.8 13.8 3.1 10.4C2.5 10.1 2.3 9.3 2.6 8.7C2.9 8.1 3.6 7.8 4.2 8.2Z"/>
+                                    <path d="M5.8 12.6C9.9 14.9 14.1 14.9 18.2 12.6C18.7 12.3 19.4 12.5 19.7 13.0C20.0 13.5 19.8 14.2 19.3 14.5C14.6 17.1 9.4 17.1 4.7 14.5C4.2 14.2 4.0 13.5 4.3 13.0C4.6 12.5 5.3 12.3 5.8 12.6Z"/>
+                                    <path d="M7.5 16.8C10.5 18.4 13.5 18.4 16.5 16.8C16.9 16.6 17.5 16.7 17.8 17.2C18.0 17.6 17.9 18.2 17.4 18.5C13.9 20.4 10.1 20.4 6.6 18.5C6.1 18.2 6.0 17.6 6.2 17.2C6.5 16.7 7.1 16.6 7.5 16.8Z"/>
+                                </svg>
+                            </div>
+                            <span class="text-base font-black tracking-tight text-white">Spotmirror</span>
+                            <span class="text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-white/10 text-zinc-300">Web</span>
+                        </div>
+                    </div>
+
+                    <nav class="space-y-1">
+                        <button onclick="switchWebMainView('home')" id="web-nav-home" class="w-full flex items-center space-x-3.5 px-3 py-2 rounded-xl text-xs font-extrabold transition bg-white/10 text-white">
+                            <i class="fa-solid fa-house text-sm" style="color: var(--accent-color)"></i>
+                            <span>Home</span>
+                        </button>
+                        <button onclick="switchWebMainView('search')" id="web-nav-search" class="w-full flex items-center space-x-3.5 px-3 py-2 rounded-xl text-xs font-extrabold transition text-zinc-400 hover:text-white hover:bg-white/5">
+                            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                            <span>Search Catalog</span>
+                        </button>
+                        <button onclick="switchWebMainView('studio')" id="web-nav-studio" class="w-full flex items-center space-x-3.5 px-3 py-2 rounded-xl text-xs font-extrabold transition text-zinc-400 hover:text-white hover:bg-white/5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+                            <span>Albedo Theme & Wallpaper</span>
+                        </button>
+                        <button onclick="SpotMirrorSubs.open()" id="web-nav-premium" class="w-full flex items-center space-x-3.5 px-3 py-2 rounded-xl text-xs font-extrabold transition text-zinc-400 hover:text-white hover:bg-white/5">
+                            <i class="fa-solid fa-crown text-sm" style="color: var(--accent-color)"></i>
+                            <span>Premium Plans</span>
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Bottom Your Library Card -->
+                <div id="web-library-card" class="albedo-card rounded-2xl p-3.5 flex-1 flex flex-col min-h-0 overflow-hidden">
+                    <div class="flex items-center justify-between mb-3 px-1">
+                        <div class="flex items-center space-x-2 text-zinc-300 font-extrabold text-xs">
+                            <i class="fa-solid fa-layer-group" style="color: var(--accent-color)"></i>
+                            <span>Your Library</span>
+                        </div>
+                        <button onclick="openCreatePlaylistModal()" title="Create or Amend Playlist" class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Library Filter Pills -->
+                    <div class="flex items-center space-x-1.5 mb-3 overflow-x-auto no-scrollbar">
+                        <button onclick="setWebLibraryFilter('All')" id="wlib-All" class="px-2.5 py-1 rounded-full text-[11px] font-bold text-black" style="background: var(--accent-color)">All</button>
+                        <button onclick="setWebLibraryFilter('Friends')" id="wlib-Friends" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 text-white">Friends' Mixes 🤝</button>
+                        <button onclick="setWebLibraryFilter('Mine')" id="wlib-Mine" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 text-white">My Vault</button>
+                    </div>
+
+                    <!-- Library Playlist List -->
+                    <div id="web-library-list" class="flex-1 overflow-y-auto web-scroll space-y-1.5 pr-1">
+                        <!-- Populated dynamically by renderWebDesktop() -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CENTER MAIN VIEWPORT (6 Cols): Home / Playlist Table / Friend Profile / Theme Studio -->
+            <main id="web-center-viewport" class="col-span-6 albedo-card rounded-2xl p-5 overflow-y-auto web-scroll min-h-0">
+                <!-- Populated dynamically by renderWebDesktop() -->
+            </main>
+
+            <!-- RIGHT SOCIAL, NOW PLAYING & LYRICS PANEL (3 Cols) -->
+            <aside id="web-right-aside" class="col-span-3 albedo-card rounded-2xl p-4 flex flex-col min-h-0 overflow-hidden">
+                <!-- Right Panel Mode Tabs: Friends & Chat | Now Playing | Lyrics | Queue -->
+                <div class="grid grid-cols-4 gap-1 p-1 rounded-xl bg-black/50 border border-white/10 mb-3">
+                    <button onclick="switchWebRightTab('chat')" id="wright-chat" class="py-1.5 rounded-lg text-[10px] font-black transition text-black" style="background: var(--accent-color)">Chat & Jam</button>
+                    <button onclick="switchWebRightTab('now')" id="wright-now" class="py-1.5 rounded-lg text-[10px] font-black transition text-zinc-400 hover:text-white">Now Playing</button>
+                    <button onclick="switchWebRightTab('lyrics')" id="wright-lyrics" class="py-1.5 rounded-lg text-[10px] font-black transition text-zinc-400 hover:text-white">Lyrics</button>
+                    <button onclick="switchWebRightTab('queue')" id="wright-queue" class="py-1.5 rounded-lg text-[10px] font-black transition text-zinc-400 hover:text-white">Queue</button>
+                </div>
+
+                <div id="web-right-content" class="flex-1 flex flex-col min-h-0 overflow-hidden">
+                    <!-- Populated dynamically by renderWebRightPanel() -->
+                </div>
+            </aside>
+
+        </div>
+
+        <!-- BOTTOM SPOTIFY DESKTOP PLAYER BAR -->
+        <footer id="web-player-bar" class="h-20 albedo-card rounded-2xl mt-2.5 px-5 flex items-center justify-between relative">
+            <!-- Left: Active Track Cover + Metadata + Like + Share -->
+            <div id="web-player-left" class="flex items-center space-x-3.5 w-1/4 min-w-[200px]">
+                <img id="web-bot-art" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200&auto=format&fit=crop&q=80" class="w-12 h-12 rounded-xl object-cover border border-white/15 flex-shrink-0" alt="">
+                <div class="overflow-hidden min-w-0">
+                    <h4 id="web-bot-title" class="text-xs font-black text-white truncate">Take Me as I Am</h4>
+                    <p id="web-bot-artist" class="text-[11px] text-zinc-400 truncate">Mary J. Blige</p>
+                </div>
+                <button onclick="toggleLikeCurrent()" class="text-zinc-400 hover:text-white transition">
+                    <i id="web-bot-like" class="fa-solid fa-heart text-xs" style="color: var(--accent-color)"></i>
+                </button>
+                <button onclick="shareCurrentTrackToChat()" title="Drop Track in Friend Chat" class="text-zinc-400 hover:text-white transition">
+                    <i class="fa-solid fa-paper-plane text-xs" style="color: var(--accent-color)"></i>
+                </button>
+            </div>
+
+            <!-- Center: Transport Buttons + Full Scrubber Bar -->
+            <div id="web-player-center" class="flex flex-col items-center w-2/4 max-w-xl">
+                <div class="flex items-center space-x-6 mb-1.5">
+                    <button onclick="toggleShuffle()" id="web-shuffle-btn" class="web-side-btn text-zinc-400 hover:text-white text-xs transition">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </button>
+                    <button onclick="prevTrack()" class="text-zinc-200 hover:text-white text-sm transition">
+                        <i class="fa-solid fa-backward-step"></i>
+                    </button>
+                    <button onclick="togglePlay()" class="w-9 h-9 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 active:scale-95 transition shadow-lg">
+                        <i id="web-bot-play" class="fa-solid fa-play text-xs ml-0.5"></i>
+                    </button>
+                    <button onclick="nextTrack()" class="text-zinc-200 hover:text-white text-sm transition">
+                        <i class="fa-solid fa-forward-step"></i>
+                    </button>
+                    <button onclick="toggleRepeat()" id="web-repeat-btn" class="web-side-btn text-zinc-400 hover:text-white text-xs transition">
+                        <i class="fa-solid fa-repeat"></i>
+                    </button>
+                </div>
+                <div class="web-scrub-row w-full flex items-center space-x-2.5 text-[10px] font-mono text-zinc-400">
+                    <span id="web-time-cur" class="w-8 text-right">0:00</span>
+                    <div class="relative flex-1 h-1.5 bg-white/15 rounded-full overflow-hidden flex items-center">
+                        <div id="web-scrub-fill" class="h-full rounded-full transition-all" style="width: 0%; background: var(--accent-color)"></div>
+                        <input id="web-scrub-input" type="range" min="0" max="100" value="0" step="0.1" oninput="handleSeekPercent(this.value)" class="ios-scrubber absolute inset-0 w-full h-full opacity-0">
+                    </div>
+                    <span id="web-time-tot" class="w-8">3:57</span>
+                </div>
+            </div>
+
+            <!-- Right: Lyrics Shortcut, Volume Slider & Switch to Mobile Button -->
+            <div id="web-player-right" class="flex items-center justify-end space-x-3 w-1/4">
+                <button onclick="switchWebRightTab('lyrics')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-[11px] font-bold text-white flex items-center space-x-1">
+                    <i class="fa-solid fa-microphone-lines text-[10px]" style="color: var(--accent-color)"></i>
+                    <span>Lyrics</span>
+                </button>
+                <div class="flex items-center space-x-2 w-24">
+                    <i class="fa-solid fa-volume-high text-xs text-zinc-400"></i>
+                    <input type="range" min="0" max="1" step="0.02" value="0.85" oninput="setMasterVolume(this.value)" class="w-full accent-white cursor-pointer h-1">
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- FRONTEND AMENDMENT / PLAYLIST CREATOR MODAL (SHARED WEB + MOBILE)   -->
+    <!-- =================================================================== -->
+    <div id="playlist-creator-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md items-center justify-center p-4">
+        <div class="albedo-card rounded-3xl max-w-md w-full max-h-full overflow-y-auto web-scroll p-5 border border-white/20 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[10px] font-black uppercase tracking-widest" style="color: var(--accent-color)">Frontend Sandbox</span>
+                    <h3 class="text-lg font-black text-white">Create or Amend Playlist</h3>
+                </div>
+                <button onclick="closeCreatePlaylistModal()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handleCreateCustomPlaylist(event)" class="space-y-3">
+                <div>
+                    <label class="text-[11px] font-bold text-zinc-300 block mb-1">Playlist Title</label>
+                    <input id="new-pl-name" type="text" required placeholder="e.g. Late Night Albedo Session" class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-zinc-300 block mb-1">Description / Vibe Note</label>
+                    <input id="new-pl-desc" type="text" placeholder="Curated for Web, iOS & Android..." class="w-full bg-black/60 border border-white/15 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none">
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold text-zinc-300 block mb-1.5">Select Tracks to Include</label>
+                    <div class="space-y-1.5 max-h-40 overflow-y-auto web-scroll pr-1">
+                        <label class="flex items-center space-x-2.5 p-2 rounded-xl bg-white/5 cursor-pointer">
+                            <input type="checkbox" name="new-pl-tracks" value="tr1" checked class="accent-red-500">
+                            <span class="text-xs font-bold text-white">Take Me as I Am — Mary J. Blige</span>
+                        </label>
+                        <label class="flex items-center space-x-2.5 p-2 rounded-xl bg-white/5 cursor-pointer">
+                            <input type="checkbox" name="new-pl-tracks" value="tr2" checked class="accent-red-500">
+                            <span class="text-xs font-bold text-white">Be Without You (Albedo Mix) — Mary J. Blige</span>
+                        </label>
+                        <label class="flex items-center space-x-2.5 p-2 rounded-xl bg-white/5 cursor-pointer">
+                            <input type="checkbox" name="new-pl-tracks" value="tr3" checked class="accent-red-500">
+                            <span class="text-xs font-bold text-white">Nairobi Westlands Drift — Kayvo & 254</span>
+                        </label>
+                        <label class="flex items-center space-x-2.5 p-2 rounded-xl bg-white/5 cursor-pointer">
+                            <input type="checkbox" name="new-pl-tracks" value="tr4" class="accent-red-500">
+                            <span class="text-xs font-bold text-white">Crimson Photocopy — The Weeknd</span>
+                        </label>
+                        <label class="flex items-center space-x-2.5 p-2 rounded-xl bg-white/5 cursor-pointer">
+                            <input type="checkbox" name="new-pl-tracks" value="tr5" class="accent-red-500">
+                            <span class="text-xs font-bold text-white">Zero Latency Vibe Coding — Lo-Fi Architecture</span>
+                        </label>
+                        <label class="flex items-center space-x-2.5 p-2 rounded-xl bg-white/5 cursor-pointer">
+                            <input type="checkbox" name="new-pl-tracks" value="tr6" class="accent-red-500">
+                            <span class="text-xs font-bold text-white">We Ride (I See the Future) — Mary J. Blige</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="flex items-center justify-end space-x-2 pt-2">
+                    <button type="button" onclick="closeCreatePlaylistModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-white/10 text-white">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-xs font-black text-black shadow-lg" style="background: var(--accent-color)">Save Playlist to Prototype</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PLATFORM 2: IPHONE 16 PRO TITANIUM HARDWARE SHELL (MOBILE iOS APP)  -->
+    <!-- =================================================================== -->
+    <div id="phone-container" class="iphone-shell bg-black flex flex-col justify-between relative">
+
+        <!-- Custom Wallpaper Background Layer -->
+        <div id="mobile-wallpaper-layer" class="apple-ambient-mesh absolute inset-0 bg-cover bg-center transition-all duration-700 pointer-events-none z-0" style="background-image: radial-gradient(circle at 30% 10%, rgba(255, 30, 39, 0.28), transparent 55%), radial-gradient(circle at 80% 90%, rgba(168, 85, 247, 0.14), rgba(0, 0, 0, 0.97) 70%);"></div>
+
+        <!-- =============================================================== -->
+        <!-- 1. iOS / ANDROID STATUS BAR & HARDWARE CUTOUTS                  -->
+        <!-- =============================================================== -->
+        <header id="mobile-status-header" onclick="handleStatusBarClick()" class="relative z-50 pt-3 px-6 pb-1 flex items-center justify-between text-xs font-bold tracking-tight text-white select-none cursor-pointer">
+            <!-- Left: Time & Android Live Chip -->
+            <div class="flex items-center space-x-2">
+                <span id="ios-clock" class="text-[13px] font-semibold">9:41</span>
+                <!-- Android Status Bar Live Media Pill (Only visible in Android mode) -->
+                <div id="android-status-chip" onclick="event.stopPropagation(); toggleAndroidShade()" class="hidden items-center space-x-1.5 px-2 py-0.5 rounded-full text-[9px] font-black text-black shadow" style="background: var(--accent-color)">
+                    <i class="fa-solid fa-wave-square text-[8px]"></i>
+                    <span id="android-chip-title" class="truncate max-w-[72px]">Take Me as I Am</span>
+                </div>
+            </div>
+
+            <!-- Right: 5G / Wi-Fi / Battery -->
+            <div class="flex items-center space-x-1.5 w-16 justify-end text-[11px]">
+                <span id="android-5g-badge" class="hidden text-[9px] font-black px-1 rounded bg-white/15 text-white">5G</span>
+                <i class="fa-solid fa-signal"></i>
+                <i class="fa-solid fa-wifi"></i>
+                <i class="fa-solid fa-battery-full text-sm"></i>
+            </div>
+        </header>
+
+        <!-- ANDROID PUNCH-HOLE FRONT CAMERA & HEADS-UP TOAST BANNER (ANDROID MODE ONLY) -->
+        <div id="android-camera-hole" onclick="toggleAndroidShade()" title="Tap or Pull Down Android Media Shade" class="hidden absolute top-2.5 left-1/2 -translate-x-1/2 z-50 w-3.5 h-3.5 rounded-full bg-[#050507] border border-white/15 shadow-inner cursor-pointer"></div>
+
+        <!-- ANDROID HEADS-UP POPUP BANNER FOR FRIEND ACTIVITY & MEDIA -->
+        <div id="android-headsup-toast" class="hidden absolute top-11 left-3 right-3 z-50 bg-[#18181d]/95 backdrop-blur-2xl border border-white/15 rounded-3xl p-3 shadow-2xl items-center justify-between">
+            <div class="flex items-center space-x-2.5 overflow-hidden">
+                <img id="and-toast-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" class="w-10 h-10 rounded-full object-cover border-2 flex-shrink-0" style="border-color: var(--accent-color)" alt="">
+                <div class="overflow-hidden">
+                    <div class="flex items-center space-x-1.5">
+                        <span id="and-toast-name" class="text-xs font-extrabold text-white">Kev_254</span>
+                        <span class="text-[8px] font-black uppercase px-1.5 py-0.5 rounded text-black" style="background: var(--accent-color)">Android Live Sync</span>
+                    </div>
+                    <p id="and-toast-msg" class="text-[11px] text-zinc-300 truncate mt-0.5">Shared a track with you</p>
+                </div>
+            </div>
+            <button onclick="openChatFromIsland()" class="px-3 py-1.5 rounded-full text-[10px] font-black text-black flex-shrink-0" style="background: var(--accent-color)">Reply</button>
+        </div>
+
+        <!-- ANDROID 15 MATERIAL YOU PULL-DOWN NOTIFICATION & SQUIGGLY MEDIA SHADE -->
+        <div id="android-shade-panel" class="shade-closed absolute inset-0 z-50 bg-black/90 backdrop-blur-2xl p-5 pt-11 flex flex-col justify-between">
+            <div class="space-y-4">
+                <!-- Top Android Date & Quick Settings Tiles -->
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-black text-white"><span id="android-shade-date">Today</span> • Android 15</p>
+                        <p class="text-[10px] text-zinc-400">Spotmirror Material You Background Service</p>
+                    </div>
+                    <button onclick="toggleAndroidShade(false)" class="px-3 py-1 rounded-full bg-white/10 text-[11px] font-bold text-white">
+                        Close Shade
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div class="rounded-2xl p-3 flex items-center space-x-2.5 text-black font-bold" style="background: var(--accent-color)">
+                        <i class="fa-solid fa-wifi text-sm"></i>
+                        <div class="leading-tight">
+                            <p class="text-xs font-black">5G / Wi-Fi</p>
+                            <p class="text-[9px] opacity-80">Albedo Lossless</p>
+                        </div>
+                    </div>
+                    <div onclick="openFullNowPlayingSheet(); toggleAndroidShade(false);" class="rounded-2xl p-3 bg-white/10 border border-white/10 flex items-center space-x-2.5 text-white cursor-pointer">
+                        <i class="fa-brands fa-bluetooth-b text-sm" style="color: var(--accent-color)"></i>
+                        <div class="leading-tight overflow-hidden">
+                            <p class="text-xs font-black truncate">Pixel Buds Pro</p>
+                            <p class="text-[9px] text-zinc-400">Spatial Audio</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ANDROID 15 SIGNATURE MEDIA PLAYER WIDGET WITH SQUIGGLY PROGRESS BAR -->
+                <div class="relative rounded-3xl overflow-hidden border border-white/15 shadow-2xl p-4 space-y-3.5" style="background: linear-gradient(135deg, rgba(25,25,30,0.96), rgba(10,10,14,0.98))">
+                    <img id="and-media-bg" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=300&auto=format&fit=crop&q=80" class="absolute inset-0 w-full h-full object-cover opacity-25 blur-xl pointer-events-none" alt="">
+                    <div class="relative z-10 flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-5 h-5 rounded-full flex items-center justify-center" style="background: var(--accent-color)">
+                                <i class="fa-brands fa-android text-[10px] text-black"></i>
+                            </div>
+                            <span class="text-[10px] font-black uppercase tracking-wider text-white/90">Spotmirror • Pixel Buds Pro</span>
+                        </div>
+                        <button onclick="openFullNowPlayingSheet(); toggleAndroidShade(false);" class="px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-bold text-white">
+                            Full Player
+                        </button>
+                    </div>
+
+                    <div class="relative z-10 flex items-center justify-between gap-3">
+                        <div class="overflow-hidden">
+                            <h3 id="and-media-title" class="text-base font-black text-white truncate">Take Me as I Am</h3>
+                            <p id="and-media-artist" class="text-xs text-zinc-300 truncate">Mary J. Blige</p>
+                        </div>
+                        <img id="and-media-art" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200&auto=format&fit=crop&q=80" class="w-14 h-14 rounded-2xl object-cover border border-white/20 shadow-lg flex-shrink-0" alt="">
+                    </div>
+
+                    <!-- Android 15 Squiggly Scrubber + Transport Row -->
+                    <div class="relative z-10 flex items-center space-x-3 pt-1">
+                        <button onclick="prevTrack()" class="text-white text-base">
+                            <i class="fa-solid fa-backward-step"></i>
+                        </button>
+                        <!-- Squiggly Progress Track -->
+                        <div class="flex-1 flex flex-col">
+                            <div class="relative h-3 bg-white/15 rounded-full overflow-hidden flex items-center cursor-pointer" onclick="seekFromAndroidShade(event)" id="and-scrub-bar">
+                                <div id="and-scrub-fill" class="h-full rounded-full transition-all" style="width: 35%; background: var(--accent-color)"></div>
+                            </div>
+                            <div class="flex justify-between text-[9px] font-mono text-zinc-400 mt-1">
+                                <span id="and-cur-time">0:00</span>
+                                <span class="text-white/70">〰️ Android MediaSession</span>
+                                <span id="and-tot-time">3:57</span>
+                            </div>
+                        </div>
+                        <button onclick="nextTrack()" class="text-white text-base">
+                            <i class="fa-solid fa-forward-step"></i>
+                        </button>
+                        <button onclick="togglePlay()" class="w-11 h-11 rounded-2xl text-black flex items-center justify-center shadow-lg flex-shrink-0" style="background: var(--accent-color)">
+                            <i id="and-play-icon" class="fa-solid fa-play text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Android Notification Card: Mutual Friend Playlist Activity -->
+                <div onclick="toggleAndroidShade(false); switchMobileTab('chat');" class="albedo-card rounded-3xl p-3.5 flex items-center justify-between cursor-pointer border border-white/10">
+                    <div class="flex items-center space-x-3 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=150&auto=format&fit=crop&q=80" class="w-10 h-10 rounded-full object-cover" alt="">
+                        <div class="overflow-hidden">
+                            <p class="text-xs font-extrabold text-white truncate">Zuri_NBO • Spotmirror Social</p>
+                            <p class="text-[11px] text-zinc-400 truncate">Follow back to unlock "Kilimani Golden Hour" & comment</p>
+                        </div>
+                    </div>
+                    <span class="text-[10px] font-black px-2.5 py-1 rounded-full text-black flex-shrink-0" style="background: var(--accent-color)">Open</span>
+                </div>
+            </div>
+
+            <!-- Pull Up Handle -->
+            <div onclick="toggleAndroidShade(false)" class="w-full py-2 flex flex-col items-center cursor-pointer">
+                <span class="text-[10px] text-zinc-400 mb-1">Tap to close Android Quick Settings Shade</span>
+                <div class="w-12 h-1.5 rounded-full bg-white/30"></div>
+            </div>
+        </div>
+
+        <!-- FLOATING HARDWARE DYNAMIC ISLAND (TOP CENTER OF PHONE - iOS MODE) -->
+        <div id="ios-island-wrapper" class="absolute top-2.5 left-1/2 -translate-x-1/2 z-50 flex justify-center">
+            <div id="dynamic-island"
+                 onclick="toggleDynamicIslandExpand(event)"
+                 class="di-playing bg-black border border-white/15 shadow-[0_14px_35px_rgba(0,0,0,0.95)] flex flex-col justify-between overflow-hidden cursor-pointer px-3 py-1.5">
+
+                <!-- STATE A: COMPACT / PLAYING PILL -->
+                <div id="di-view-compact" class="w-full h-full flex items-center justify-between">
+                    <div class="flex items-center space-x-2 overflow-hidden">
+                        <img id="di-mini-art" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200&auto=format&fit=crop&q=80" class="w-6 h-6 rounded-full object-cover border border-white/25 flex-shrink-0" alt="Art">
+                        <span id="di-mini-label" class="text-[10px] font-bold text-white/90 truncate max-w-[82px]">Take Me as I Am</span>
+                    </div>
+                    <!-- True Black Camera Cutout Pill Center Dot -->
+                    <div class="w-2.5 h-2.5 rounded-full bg-[#09090d] border border-white/5 flex-shrink-0 mx-1"></div>
+                    <!-- Live Equalizer Waveform on Right of Island -->
+                    <div class="flex items-center space-x-0.5 h-4 pr-0.5">
+                        <span id="di-eq-1" class="w-0.5 h-2 rounded-full" style="background: var(--accent-color)"></span>
+                        <span id="di-eq-2" class="w-0.5 h-3.5 rounded-full" style="background: var(--accent-color)"></span>
+                        <span id="di-eq-3" class="w-0.5 h-2.5 rounded-full" style="background: var(--accent-color)"></span>
+                        <span id="di-eq-4" class="w-0.5 h-3 rounded-full" style="background: var(--accent-color)"></span>
+                    </div>
+                </div>
+
+                <!-- STATE B: INCOMING CHAT / JAM LIVE ACTIVITY NOTIFICATION -->
+                <div id="di-view-toast" class="hidden w-full h-full items-center justify-between px-1">
+                    <div class="flex items-center space-x-2.5 overflow-hidden">
+                        <div class="relative flex-shrink-0">
+                            <img id="di-toast-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80" class="w-11 h-11 rounded-full object-cover border-2" style="border-color: var(--accent-color)" alt="">
+                            <span class="w-3.5 h-3.5 rounded-full bg-black flex items-center justify-center absolute -bottom-0.5 -right-0.5">
+                                <i class="fa-solid fa-comment-dots text-[8px]" style="color: var(--accent-color)"></i>
+                            </span>
+                        </div>
+                        <div class="overflow-hidden">
+                            <div class="flex items-center space-x-1.5">
+                                <span id="di-toast-name" class="text-xs font-extrabold text-white">Kev_254</span>
+                                <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded text-black" style="background: var(--accent-color)">Spotmirror Chat</span>
+                            </div>
+                            <p id="di-toast-msg" class="text-[11px] text-zinc-300 truncate mt-0.5">Shared a track with you 🔥</p>
+                        </div>
+                    </div>
+                    <button onclick="event.stopPropagation(); openChatFromIsland()" class="px-3 py-1.5 rounded-full text-[10px] font-black text-black flex-shrink-0" style="background: var(--accent-color)">
+                        Open
+                    </button>
+                </div>
+
+                <!-- STATE C: EXPANDED iOS HARDWARE MEDIA CONTROLLER -->
+                <div id="di-view-expanded" class="hidden flex-col justify-between w-full h-full p-2 text-white">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center space-x-3 overflow-hidden">
+                            <img id="di-exp-art" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200&auto=format&fit=crop&q=80" class="w-14 h-14 rounded-2xl object-cover shadow-lg border border-white/15 flex-shrink-0" alt="Art">
+                            <div class="overflow-hidden">
+                                <div class="flex items-center space-x-1.5">
+                                    <span class="px-1.5 py-0.5 rounded text-black font-black text-[8px] uppercase tracking-wider" style="background: var(--accent-color)">ALBEDO ISLAND</span>
+                                    <span class="text-[9px] text-zinc-400 font-medium truncate"><i class="fa-solid fa-headphones mr-1"></i>AirPods Pro</span>
+                                </div>
+                                <h4 id="di-exp-title" class="text-sm font-black text-white truncate mt-0.5">Take Me as I Am</h4>
+                                <p id="di-exp-artist" class="text-xs text-zinc-400 truncate">Mary J. Blige</p>
+                            </div>
+                        </div>
+                        <!-- Live Waveform Badge -->
+                        <button onclick="event.stopPropagation(); openFullNowPlayingSheet()" title="Expand Full Apple Music Sheet" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition flex-shrink-0" style="color: var(--accent-color)">
+                            <i class="fa-solid fa-up-right-and-down-left-from-center text-xs"></i>
+                        </button>
+                    </div>
+
+                    <!-- Island Scrubber -->
+                    <div class="flex items-center space-x-2 text-[10px] text-zinc-400 font-mono my-1" onclick="event.stopPropagation()">
+                        <span id="di-cur-time" class="w-7">0:00</span>
+                        <div class="flex-1 h-1.5 bg-white/15 rounded-full overflow-hidden cursor-pointer" onclick="seekFromIsland(event)" id="di-scrub-bar">
+                            <div id="di-scrub-fill" class="h-full transition-all" style="width: 0%; background: var(--accent-color)"></div>
+                        </div>
+                        <span id="di-tot-time" class="w-7 text-right">3:57</span>
+                    </div>
+
+                    <!-- Island Hardware Transport Controls -->
+                    <div class="flex items-center justify-between px-3 pt-0.5" onclick="event.stopPropagation()">
+                        <button onclick="toggleLikeCurrent()" class="text-zinc-400 hover:text-white transition text-sm">
+                            <i id="di-like-icon" class="fa-solid fa-heart" style="color: var(--accent-color)"></i>
+                        </button>
+                        <div class="flex items-center space-x-7">
+                            <button onclick="prevTrack()" class="text-white hover:opacity-80 transition text-base">
+                                <i class="fa-solid fa-backward-step"></i>
+                            </button>
+                            <button onclick="togglePlay()" class="w-9 h-9 rounded-full bg-white text-black flex items-center justify-center hover:scale-105 active:scale-95 transition shadow-md">
+                                <i id="di-play-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
+                            </button>
+                            <button onclick="nextTrack()" class="text-white hover:opacity-80 transition text-base">
+                                <i class="fa-solid fa-forward-step"></i>
+                            </button>
+                        </div>
+                        <button onclick="shareCurrentTrackToChat()" title="Send Song to Chat" class="text-zinc-400 hover:text-white transition text-sm">
+                            <i class="fa-solid fa-paper-plane" style="color: var(--accent-color)"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- 2. SCROLLABLE MOBILE VIEWPORT (SPOTIFY × APPLE MUSIC CONTENT)   -->
+        <!-- =============================================================== -->
+        <main id="mobile-scroll-view" class="relative z-10 flex-1 overflow-y-auto no-scrollbar pt-6 pb-36 px-4">
+            <!-- Dynamically rendered based on active bottom tab -->
+        </main>
+
+        <!-- =============================================================== -->
+        <!-- 3. FLOATING SPOTIFY/APPLE HYBRID MINI-PLAYER PILL               -->
+        <!-- =============================================================== -->
+        <div id="floating-mini-player"
+             onclick="openFullNowPlayingSheet()"
+             class="absolute bottom-[68px] left-2.5 right-2.5 z-30 spotify-mini-player rounded-2xl p-2 flex items-center justify-between cursor-pointer active:scale-[0.99] transition overflow-hidden">
+            
+            <div class="flex items-center space-x-2.5 overflow-hidden pr-2">
+                <img id="mini-bar-art" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=200&auto=format&fit=crop&q=80" class="w-10 h-10 rounded-xl object-cover flex-shrink-0 border border-white/10" alt="Cover">
+                <div class="overflow-hidden">
+                    <div class="flex items-center space-x-1.5">
+                        <p id="mini-bar-title" class="text-xs font-extrabold text-white truncate">Take Me as I Am</p>
+                    </div>
+                    <p class="text-[11px] text-zinc-400 truncate flex items-center space-x-1">
+                        <span id="mini-bar-artist">Mary J. Blige</span>
+                        <span>•</span>
+                        <span class="font-semibold" style="color: var(--accent-color)">Albedo Audio</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3 pr-1.5 flex-shrink-0" onclick="event.stopPropagation()">
+                <button onclick="shareCurrentTrackToChat()" title="Share to Friend Chat" class="text-zinc-300 hover:text-white text-sm">
+                    <i class="fa-solid fa-paper-plane text-xs"></i>
+                </button>
+                <button onclick="toggleLikeCurrent()" class="text-zinc-300 hover:text-white text-base">
+                    <i id="mini-like-icon" class="fa-solid fa-heart" style="color: var(--accent-color)"></i>
+                </button>
+                <button onclick="togglePlay()" class="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center shadow">
+                    <i id="mini-play-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
+                </button>
+            </div>
+
+            <!-- Thin Spotify Progress Line at Bottom Edge of Mini-Player -->
+            <div class="absolute bottom-0 left-3 right-3 h-[2.5px] bg-white/15 rounded-full overflow-hidden">
+                <div id="mini-progress-fill" class="h-full transition-all" style="width: 0%; background: var(--accent-color)"></div>
+            </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- 4. APPLE MUSIC ULTRA-FROSTED 5-ICON BOTTOM TAB BAR              -->
+        <!-- =============================================================== -->
+        <nav class="relative z-30 h-[62px] apple-glass-tab px-2 pb-1 flex items-center justify-around text-[10px] font-semibold">
+            <button onclick="switchMobileTab('home')" id="mtab-home" class="flex flex-col items-center justify-center space-y-1 w-14 py-1 transition" style="color: var(--accent-color)">
+                <i class="fa-solid fa-house text-base"></i>
+                <span>Home</span>
+            </button>
+            <button onclick="switchMobileTab('search')" id="mtab-search" class="flex flex-col items-center justify-center space-y-1 w-14 py-1 text-zinc-400 hover:text-white transition">
+                <i class="fa-solid fa-magnifying-glass text-base"></i>
+                <span>Search</span>
+            </button>
+            <button onclick="switchMobileTab('chat')" id="mtab-chat" class="relative flex flex-col items-center justify-center space-y-1 w-16 py-1 text-zinc-400 hover:text-white transition">
+                <i class="fa-solid fa-comments text-base"></i>
+                <span>Chat & Jam</span>
+                <span id="chat-tab-badge" class="w-2 h-2 rounded-full absolute top-1 right-3.5" style="background: var(--accent-color)"></span>
+            </button>
+            <button onclick="switchMobileTab('library')" id="mtab-library" class="flex flex-col items-center justify-center space-y-1 w-14 py-1 text-zinc-400 hover:text-white transition">
+                <i class="fa-solid fa-layer-group text-base"></i>
+                <span>Library</span>
+            </button>
+            <button onclick="switchMobileTab('studio')" id="mtab-studio" class="flex flex-col items-center justify-center space-y-1 w-14 py-1 text-zinc-400 hover:text-white transition">
+                <i class="fa-solid fa-wand-magic-sparkles text-base"></i>
+                <span>Studio</span>
+            </button>
+        </nav>
+
+        <!-- =============================================================== -->
+        <!-- 5. FULL-SCREEN APPLE MUSIC FLUID NOW PLAYING & LYRICS SHEET     -->
+        <!-- =============================================================== -->
+        <div id="apple-nowplaying-sheet" class="sheet-closed absolute inset-0 z-40 bg-black flex flex-col justify-between p-6 pt-12 overflow-hidden">
+            
+            <!-- Dynamic Blurred Album Mesh Background -->
+            <img id="sheet-bg-blur" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&auto=format&fit=crop&q=80" class="absolute inset-0 w-full h-full object-cover scale-150 blur-3xl opacity-45 pointer-events-none transition-all duration-700" alt="">
+            <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-black/65 to-black/95 pointer-events-none"></div>
+
+            <!-- Top Grab Handle & Collapse Button -->
+            <div class="relative z-10 flex items-center justify-between">
+                <button onclick="closeFullNowPlayingSheet()" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-chevron-down text-xs"></i>
+                </button>
+                <div class="flex flex-col items-center">
+                    <div class="w-9 h-1 rounded-full bg-white/30 mb-1"></div>
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-white/70">Spotmirror Albedo • Lossless</span>
+                </div>
+                <button onclick="shareCurrentTrackToChat(); closeFullNowPlayingSheet();" title="Share Track to Friend Chat" class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-paper-plane text-xs" style="color: var(--accent-color)"></i>
+                </button>
+            </div>
+
+            <!-- Center Switchable Area: [Artwork Mode] OR [Apple Music Synced Live Lyrics] OR [Queue Mode] -->
+            <div id="sheet-center-stage" class="relative z-10 flex-1 flex flex-col justify-center my-3 overflow-hidden">
+                
+                <!-- Sub-Mode 1: Apple Music Breathing Cover Artwork -->
+                <div id="np-stage-art" class="flex flex-col items-center justify-center h-full">
+                    <div class="w-64 h-64 sm:w-72 sm:h-72 rounded-3xl overflow-hidden">
+                        <img id="sheet-main-art" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=500&auto=format&fit=crop&q=80" class="w-full h-full object-cover rounded-3xl art-paused" alt="Cover">
+                    </div>
+                </div>
+
+                <!-- Sub-Mode 2: Apple Music Time-Synced Glowing Live Lyrics -->
+                <div id="np-stage-lyrics" class="hidden flex-col h-full overflow-y-auto no-scrollbar py-4 space-y-5 px-2">
+                    <!-- Populated dynamically with tap-to-seek lyrics -->
+                </div>
+
+                <!-- Sub-Mode 3: Up Next Queue inside Sheet -->
+                <div id="np-stage-queue" class="hidden flex-col h-full overflow-y-auto no-scrollbar py-2 space-y-2">
+                    <!-- Populated dynamically -->
+                </div>
+
+            </div>
+
+            <!-- Track Info & Controls Footer -->
+            <div class="relative z-10 space-y-4">
+                <!-- Title, Artist & Favorite Star/Heart -->
+                <div class="flex items-center justify-between">
+                    <div class="overflow-hidden pr-3">
+                        <h2 id="sheet-title" class="text-xl font-black text-white truncate">Take Me as I Am</h2>
+                        <p id="sheet-artist" class="text-sm font-semibold text-white/70 truncate">Mary J. Blige</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="toggleLikeCurrent()" class="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center">
+                            <i id="sheet-like-icon" class="fa-solid fa-heart text-sm" style="color: var(--accent-color)"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scrubber Bar -->
+                <div class="space-y-1.5">
+                    <div class="relative h-2 bg-white/20 rounded-full overflow-hidden flex items-center">
+                        <div id="sheet-scrub-fill" class="h-full rounded-full transition-all" style="width: 0%; background: var(--accent-color)"></div>
+                        <input id="sheet-scrub-input" type="range" min="0" max="100" value="0" step="0.1" oninput="handleSeekPercent(this.value)" class="ios-scrubber absolute inset-0 w-full h-full opacity-0">
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] font-bold text-white/60 font-mono">
+                        <span id="sheet-time-cur">0:00</span>
+                        <span class="px-1.5 py-0.5 rounded bg-white/10 text-[9px] text-white/80">ALBEDO 24-BIT</span>
+                        <span id="sheet-time-tot">3:57</span>
+                    </div>
+                </div>
+
+                <!-- Large Apple Music Transport Controls -->
+                <div class="flex items-center justify-between px-4 py-1">
+                    <button onclick="toggleShuffle()" id="sheet-shuffle-btn" class="text-white/60 hover:text-white text-base transition">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </button>
+                    <button onclick="prevTrack()" class="text-white text-2xl active:scale-90 transition">
+                        <i class="fa-solid fa-backward-step"></i>
+                    </button>
+                    <button onclick="togglePlay()" class="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center shadow-2xl active:scale-95 transition">
+                        <i id="sheet-play-icon" class="fa-solid fa-play text-2xl ml-1"></i>
+                    </button>
+                    <button onclick="nextTrack()" class="text-white text-2xl active:scale-90 transition">
+                        <i class="fa-solid fa-forward-step"></i>
+                    </button>
+                    <button onclick="toggleRepeat()" id="sheet-repeat-btn" class="text-white/60 hover:text-white text-base transition">
+                        <i class="fa-solid fa-repeat"></i>
+                    </button>
+                </div>
+
+                <!-- Bottom Apple Music Action Strip (Lyrics, AirPlay/Island, Live Jam, Queue) -->
+                <div class="flex items-center justify-around pt-1 text-white/70">
+                    <button onclick="setNowPlayingSubStage('lyrics')" id="np-btn-lyrics" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full hover:bg-white/10 transition text-xs font-bold">
+                        <i class="fa-solid fa-quote-left"></i>
+                        <span>Lyrics</span>
+                    </button>
+                    <button onclick="closeFullNowPlayingSheet(); switchMobileTab('chat');" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full hover:bg-white/10 transition text-xs font-bold">
+                        <i class="fa-solid fa-user-group" style="color: var(--accent-color)"></i>
+                        <span>Jam Chat</span>
+                    </button>
+                    <button onclick="setNowPlayingSubStage('queue')" id="np-btn-queue" class="flex items-center space-x-1.5 px-3 py-1.5 rounded-full hover:bg-white/10 transition text-xs font-bold">
+                        <i class="fa-solid fa-list-ul"></i>
+                        <span>Queue</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- iOS Home Indicator / Android Gesture Pill Bar -->
+        <div id="mobile-gesture-bar" onclick="handleStatusBarClick()" class="absolute bottom-1 left-1/2 -translate-x-1/2 w-32 h-1 rounded-full bg-white/40 z-50 cursor-pointer"></div>
+
+    </div>
+
+    </div>
+    <!-- /app-stage -->
+
+    <!-- =================================================================== -->
+    <!-- APPLICATION SCRIPTS (order matters: data → state → features → boot) -->
+    <!-- =================================================================== -->
+    <!-- Subscription & payment overlay (see js/subscription.js) -->
+    <section id="sm-subs" hidden></section>
+
+    <script src="js/data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/feedback.js"></script>
+    <script src="js/platform.js"></script>
+    <script src="js/web-desktop.js"></script>
+    <script src="js/mobile-views.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/subscription.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

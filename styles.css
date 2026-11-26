@@ -1,0 +1,516 @@
+:root {
+    --accent-color: #FF1E27;
+    --accent-hover: #ff3b43;
+    --accent-glow: rgba(255, 30, 39, 0.45);
+    --card-opacity: 0.78;
+    --glass-blur: 32px;
+}
+
+* {
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Let people actually select/edit text in form fields (was blocked by the rule above) */
+input, textarea, select, [contenteditable] {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", sans-serif;
+    background-color: #050507;
+    color: #FFFFFF;
+    overflow: hidden;
+    letter-spacing: -0.014em;
+    /* dvh = the real visible height on phones (excludes the browser address bar) */
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Apple Music Editorial Display Typography */
+h1, .apple-display-title {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Inter", sans-serif;
+    letter-spacing: -0.032em;
+    font-weight: 800;
+}
+
+h2, h3, .apple-section-title {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", "Inter", sans-serif;
+    letter-spacing: -0.022em;
+}
+
+.apple-kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Hide scrollbars inside mobile viewport */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Titanium iPhone 16 Pro Hardware Shell */
+.iphone-shell {
+    width: 402px;
+    height: 854px;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 56px;
+    box-shadow:
+        0 0 0 2px #3a3a3c,
+        0 0 0 6px #1b1b1d,
+        0 30px 90px rgba(0, 0, 0, 0.9),
+        0 0 65px var(--accent-glow);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Full Responsive Mode (Removes Bezel for Direct Mobile Testing) */
+.full-mobile-shell,
+.full-mobile-shell.android-shell {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0px !important;
+    box-shadow: none !important;
+}
+
+/* Android Pixel 9 Pro / Galaxy Hardware Styling */
+.android-shell {
+    border-radius: 40px !important;
+    box-shadow:
+        0 0 0 2px #52525b,
+        0 0 0 5px #18181b,
+        0 30px 90px rgba(0, 0, 0, 0.92),
+        0 0 65px var(--accent-glow) !important;
+}
+
+/* Android Material 3 Bottom Navigation Bar */
+.android-m3-tab {
+    background: rgba(18, 18, 22, 0.95);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.m3-active-pill {
+    background: var(--accent-glow);
+    border: 1px solid var(--accent-color);
+    border-radius: 9999px;
+}
+
+/* Android Notification Shade Pull-Down Transition */
+#android-shade-panel {
+    transition: transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.shade-closed {
+    transform: translateY(-105%);
+    pointer-events: none;
+}
+.shade-open {
+    transform: translateY(0%);
+}
+
+/* Frosted Glass Cards & Bars (Apple Music Vibrancy Materials on Spotify Layout) */
+.albedo-card {
+    background: linear-gradient(155deg, rgba(32, 32, 38, var(--card-opacity)), rgba(14, 14, 18, calc(var(--card-opacity) + 0.1)));
+    backdrop-filter: blur(var(--glass-blur)) saturate(200%);
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(200%);
+    border: 0.5px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.78), inset 0 0.5px 0 0 rgba(255, 255, 255, 0.14);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, background 0.3s ease;
+}
+.albedo-card:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 20px 44px -10px rgba(0, 0, 0, 0.85), inset 0 0.5px 0 0 rgba(255, 255, 255, 0.2);
+}
+
+/* Apple Music Hairline Row Divider */
+.apple-hairline-list > div:not(:last-child) {
+    border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Apple Music Liquid Mesh Ambient Animation */
+@keyframes meshFloat {
+    0%, 100% { transform: scale(1.05) translate(0px, 0px); }
+    50% { transform: scale(1.12) translate(-10px, 8px); }
+}
+.apple-ambient-mesh {
+    animation: meshFloat 14s ease-in-out infinite;
+}
+
+.apple-glass-tab {
+    background: rgba(12, 12, 14, 0.78);
+    backdrop-filter: blur(32px) saturate(190%);
+    -webkit-backdrop-filter: blur(32px) saturate(190%);
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.spotify-mini-player {
+    background: rgba(28, 28, 32, 0.92);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+}
+
+/* Dynamic Island Hardware Morphing Physics */
+#dynamic-island {
+    transition: all 0.46s cubic-bezier(0.32, 0.72, 0, 1);
+    will-change: width, height, border-radius, transform;
+}
+.di-compact {
+    width: 128px;
+    height: 35px;
+    border-radius: 9999px;
+}
+.di-playing {
+    width: 192px;
+    height: 36px;
+    border-radius: 9999px;
+}
+.di-toast {
+    width: min(356px, calc(100vw - 24px));
+    height: 76px;
+    border-radius: 36px;
+}
+.di-expanded {
+    width: min(366px, calc(100vw - 20px));
+    height: 194px;
+    border-radius: 38px;
+}
+
+/* Equalizer Keyframes */
+@keyframes eqBar1 { 0%, 100% { height: 4px; } 50% { height: 15px; } }
+@keyframes eqBar2 { 0%, 100% { height: 15px; } 33% { height: 5px; } 66% { height: 13px; } }
+@keyframes eqBar3 { 0%, 100% { height: 7px; } 40% { height: 16px; } 80% { height: 4px; } }
+@keyframes eqBar4 { 0%, 100% { height: 12px; } 25% { height: 4px; } 75% { height: 15px; } }
+.eq-1 { animation: eqBar1 0.75s infinite ease-in-out; }
+.eq-2 { animation: eqBar2 0.65s infinite ease-in-out; }
+.eq-3 { animation: eqBar3 0.85s infinite ease-in-out; }
+.eq-4 { animation: eqBar4 0.7s infinite ease-in-out; }
+
+/* Apple Music Now Playing Sheet Transition */
+#apple-nowplaying-sheet {
+    transition: transform 0.48s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.sheet-closed {
+    transform: translateY(105%);
+}
+.sheet-open {
+    transform: translateY(0%);
+}
+
+/* Apple Music Breathing Artwork Effect */
+.art-playing {
+    transform: scale(1);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px var(--accent-glow);
+    transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.art-paused {
+    transform: scale(0.84);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    opacity: 0.85;
+    transition: all 0.5s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Custom Range Scrubber */
+.ios-scrubber {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+}
+.ios-scrubber::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffffff;
+    box-shadow: 0 0 8px rgba(0,0,0,0.6);
+}
+
+@keyframes spinDisc {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+.spin-slow {
+    animation: spinDisc 9s linear infinite;
+}
+
+/* Glowing Lyric Line Highlight */
+.lyric-line {
+    transition: all 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.lyric-active {
+    color: #ffffff;
+    transform: scale(1.03);
+    text-shadow: 0 0 24px var(--accent-glow);
+}
+.lyric-inactive {
+    color: rgba(255, 255, 255, 0.32);
+    filter: blur(0.4px);
+}
+
+/* Custom Scrollbar for Desktop Web View */
+.web-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.web-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+.web-scroll::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.16);
+    border-radius: 9999px;
+}
+.web-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-color);
+}
+
+
+/* =====================================================================
+   LAYOUT: TOOLBAR + STAGE
+   The toolbar now sits in normal flow (it used to be position:fixed and
+   overlapped the app on small screens). The stage fills what's left.
+   ===================================================================== */
+#external-toolbar {
+    position: relative;
+    z-index: 50;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+#app-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 16px 16px;
+}
+
+/* Web-mode notification toast (the island/heads-up toasts live inside the hidden phone) */
+#web-toast {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+#web-toast.toast-hidden {
+    opacity: 0;
+    transform: translate(-50%, -12px);
+    pointer-events: none;
+}
+
+/* =====================================================================
+   RESPONSIVE: PHONES (< 640px)
+   Phone modes go edge-to-edge automatically; there's no room for a bezel.
+   ===================================================================== */
+@media (max-width: 639px) {
+    #app-stage {
+        padding: 0;
+    }
+    #phone-container,
+    #phone-container.android-shell {
+        width: 100% !important;
+        height: 100% !important;
+        max-height: 100% !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+    /* The bezel toggle is meaningless when we're already full-bleed */
+    #frame-toggle-btn {
+        display: none !important;
+    }
+    .web-toolbar-label {
+        display: none;
+    }
+}
+
+/* =====================================================================
+   RESPONSIVE: WEB DESKTOP MODE BELOW 1024px
+   The 3-column grid becomes a single scrolling column:
+   nav card → main view → chat/now playing panel → library,
+   with the player bar pinned to the bottom.
+   ===================================================================== */
+@media (max-width: 1023px) {
+    #web-desktop-shell {
+        overflow-y: auto !important;
+        overflow-x: hidden;
+        padding: 0 8px 0 !important;
+        -webkit-overflow-scrolling: touch;
+    }
+    #web-grid {
+        display: flex !important;
+        flex-direction: column;
+        flex: none !important;
+        overflow: visible !important;
+    }
+    #web-left-aside {
+        display: contents !important;
+    }
+    #web-nav-card      { order: 1; }
+    #web-center-viewport {
+        order: 2;
+        overflow: visible !important;
+        min-height: auto !important;
+    }
+    #web-right-aside {
+        order: 3;
+        height: 560px;
+        flex: none;
+    }
+    #web-library-card {
+        order: 4;
+        flex: none !important;
+        max-height: 420px;
+    }
+    #web-player-bar {
+        position: sticky;
+        bottom: 0;
+        z-index: 30;
+        margin-bottom: 8px;
+        flex-shrink: 0;
+    }
+    /* Nav buttons sit in a row instead of a stack */
+    #web-nav-card nav {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+    }
+    #web-nav-card nav > button {
+        width: auto;
+        flex-shrink: 0;
+        margin: 0 !important;
+    }
+}
+
+@media (max-width: 639px) {
+    #web-center-viewport {
+        padding: 16px !important;
+    }
+    #web-player-bar {
+        height: auto !important;
+        padding: 10px 12px !important;
+        gap: 10px;
+    }
+    #web-player-left {
+        width: auto !important;
+        min-width: 0 !important;
+        flex: 1 1 auto;
+    }
+    #web-player-center {
+        width: auto !important;
+        flex: 0 0 auto;
+    }
+    #web-player-center .web-scrub-row,
+    #web-player-center .web-side-btn,
+    #web-player-right {
+        display: none !important;
+    }
+    #web-player-center > div:first-child {
+        margin-bottom: 0;
+        gap: 14px;
+    }
+    #web-player-center > div:first-child > * + * {
+        margin-left: 0 !important;
+    }
+    /* thin progress line along the top of the compact player */
+    #web-player-bar::before {
+        content: "";
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        top: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: linear-gradient(to right, var(--accent-color) var(--web-progress, 0%), rgba(255,255,255,0.15) var(--web-progress, 0%));
+    }
+    #web-player-bar {
+        position: sticky;
+    }
+}
+
+
+/* =====================================================================
+   APP MODE (normal visitors — anything without ?demo in the URL)
+   No prototype toolbar, no fake device chrome: the phone UI fills the
+   screen and respects the real notch / home-indicator safe areas.
+   ===================================================================== */
+body.app-mode #external-toolbar {
+    display: none !important;
+}
+
+body.app-mode #app-stage {
+    padding: 12px;
+}
+
+body.app-mode #phone-container,
+body.app-mode #phone-container.android-shell {
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Fake hardware: status bar, Dynamic Island, punch-hole, gesture pill,
+   Android shade + heads-up banner (the real phone already has all of these) */
+body.app-mode #mobile-status-header,
+body.app-mode #ios-island-wrapper,
+body.app-mode #android-camera-hole,
+body.app-mode #mobile-gesture-bar,
+body.app-mode #android-headsup-toast,
+body.app-mode #android-shade-panel {
+    display: none !important;
+}
+
+body.app-mode #mobile-scroll-view {
+    padding-top: calc(14px + env(safe-area-inset-top));
+}
+
+body.app-mode #phone-container > nav {
+    height: calc(62px + env(safe-area-inset-bottom)) !important;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+body.app-mode #floating-mini-player {
+    bottom: calc(68px + env(safe-area-inset-bottom)) !important;
+}
+
+body.app-mode #apple-nowplaying-sheet {
+    padding-top: calc(20px + env(safe-area-inset-top));
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+body.app-mode #web-toast {
+    top: calc(8px + env(safe-area-inset-top));
+}
+
+@media (max-width: 767px) {
+    body.app-mode #app-stage {
+        padding: 0;
+    }
+}
+
+@media (max-width: 1023px) {
+    body.app-mode #web-desktop-shell {
+        padding-top: 8px !important;
+    }
+}
